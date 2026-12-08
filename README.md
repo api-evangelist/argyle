@@ -64,7 +64,7 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-Argyle is an employment data connectivity platform offering a REST API for accessing payroll records, employment history, income verification, and gig platform earnings via user-consented direct-source connections. The API provides real-time access to standardized payroll data across traditional employers, gig platforms, and government payroll systems, with webhook alerts for employment and income changes.
+Argyle provides a platform that automates income, employment, and asset verifications through a REST API. By connecting directly to payroll providers, gig platforms, and government systems with user consent, Argyle enables real‑time access to standardized payroll data, employment history, and earnings. The service supports webhook notifications for changes, helping businesses reduce risk, lower costs, and eliminate manual data uploads while ensuring privacy and compliance.
 
 **Areas:** Employment Data · Payroll · Income Verification · Gig Economy · Financial Data · Employment History · Earned Wage Access · Direct Deposit
 
@@ -72,7 +72,7 @@ Argyle is an employment data connectivity platform offering a REST API for acces
 
 Everything profiled for Argyle is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/argyle/](https://apis.io/providers/argyle/)** — or go straight to one of the APIs or properties below.
 
-### APIs (27)
+### APIs (28)
 
 - [Argyle Accounts API](https://apis.io/apis/argyle/argyle-accounts-api/) — The Accounts API from Argyle — 3 operation(s) for accounts.
 - [Argyle Deposit Destinations API](https://apis.io/apis/argyle/argyle-deposit-destinations-api/) — The Deposit Destinations API from Argyle — 2 operation(s) for deposit destinations.
@@ -101,16 +101,17 @@ Everything profiled for Argyle is published on APIs.io rather than in this repos
 - [Argyle Verifications API](https://apis.io/apis/argyle/argyle-verifications-api/) — The Verifications API from Argyle — 4 operation(s) for verifications.
 - [Argyle Webhooks API](https://apis.io/apis/argyle/argyle-webhooks-api/) — The Webhooks API from Argyle — 1 operation(s) for webhooks.
 - [Argyle Banking API](https://apis.io/apis/argyle/argyle-banking-api/) — Open-finance surface that pulls direct-from-bank account, balance, transaction, and institution metadata for verification of assets (VOA) and verification…
+- [Argyle Webhook management API](https://apis.io/apis/argyle/argyle-webhook-management-api/) — The Webhook management API from Argyle, for webhook management.
 
 ### Published properties
 
 Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
 
-#### GraphQL (1)
+#### AsyncAPI (1)
 
-GraphQL schemas.
+Event-driven and webhook contracts.
 
-- [Moved to /providers/argyle/](https://apis.io/graphqls/argyle/argyle-graphql/)
+- [Argyle Webhooks](https://apis.io/asyncapis/argyle/argyle-webhooks/)
 
 #### Agentic access (1)
 
@@ -118,12 +119,23 @@ Which operations an agent can call, which act, and which need a human in the loo
 
 - [Argyle Agentic Access](https://apis.io/agentic-access/argyle/argyle-agentic-access/)
 
-#### JSON Schema (99)
+#### JSON Schema (110)
 
 The data models the API reads and writes.
 
 - [Account](https://apis.io/schemas/argyle/account/)
 - [Address](https://apis.io/schemas/argyle/address/)
+- [Account](https://apis.io/schemas/argyle/argyle-account/)
+- [ConsolidatedWebhookSubscriptionRequest](https://apis.io/schemas/argyle/argyle-consolidated-webhook-subscription-request/)
+- [ConsolidatedWebhookSubscriptionResponse](https://apis.io/schemas/argyle/argyle-consolidated-webhook-subscription-response/)
+- [Gig](https://apis.io/schemas/argyle/argyle-gig/)
+- [PartnerPaystub](https://apis.io/schemas/argyle/argyle-partner-paystub/)
+- [PayrollDocument](https://apis.io/schemas/argyle/argyle-payroll-document/)
+- [PayrollDocument_verifications-partners](https://apis.io/schemas/argyle/argyle-payroll-document-verifications-partners/)
+- [Paystub](https://apis.io/schemas/argyle/argyle-paystub/)
+- [Webhook](https://apis.io/schemas/argyle/argyle-webhook/)
+- [WebhookCreateRequest](https://apis.io/schemas/argyle/argyle-webhook-create-request/)
+- [WebhookListResponse](https://apis.io/schemas/argyle/argyle-webhook-list-response/)
 - [AvailabilityItem](https://apis.io/schemas/argyle/availabilityitem/)
 - [BankingReport](https://apis.io/schemas/argyle/bankingreport/)
 - [BankingReportCustomField](https://apis.io/schemas/argyle/bankingreportcustomfield/)
@@ -136,18 +148,7 @@ The data models the API reads and writes.
 - [ClientOpenBankingEndUser](https://apis.io/schemas/argyle/clientopenbankingenduser/)
 - [ClientReportCustomField](https://apis.io/schemas/argyle/clientreportcustomfield/)
 - [ClientSession](https://apis.io/schemas/argyle/clientsession/)
-- [ClientSessionConfiguration](https://apis.io/schemas/argyle/clientsessionconfiguration/)
-- [ClientSessionCreateConfiguration](https://apis.io/schemas/argyle/clientsessioncreateconfiguration/)
-- [ClientSessionCreateRequest](https://apis.io/schemas/argyle/clientsessioncreaterequest/)
-- [ClientUser](https://apis.io/schemas/argyle/clientuser/)
-- [ClientUserCreateRequest](https://apis.io/schemas/argyle/clientusercreaterequest/)
-- [ClientUserUpdateRequest](https://apis.io/schemas/argyle/clientuserupdaterequest/)
-- [ClientVerification](https://apis.io/schemas/argyle/clientverification/)
-- [ClientVerificationBilling](https://apis.io/schemas/argyle/clientverificationbilling/)
-- [ClientVerificationCreateReportRequest](https://apis.io/schemas/argyle/clientverificationcreatereportrequest/)
-- [ClientVerificationCreateRequest](https://apis.io/schemas/argyle/clientverificationcreaterequest/)
-- [ClientVerificationEmployment](https://apis.io/schemas/argyle/clientverificationemployment/)
-- …and 74 more published on APIs.io
+- …and 85 more published on APIs.io
 
 #### JSON-LD (1)
 
@@ -223,11 +224,12 @@ Postman and Open Collection request collections.
 - [Argyle Accounts Verifications API](https://apis.io/collections/argyle/open-argyle-verifications-api/)
 - …and 1 more published on APIs.io
 
-#### Governance rules (1)
+#### Governance rules (2)
 
 Spectral rulesets for the provider's contracts.
 
 - [Argyle — jsonschema rules](https://apis.io/rules/argyle/argyle-jsonschema-spectral-rules/)
+- [Argyle API Rules](https://apis.io/rules/argyle/argyle-rules/)
 
 #### Security (3)
 
@@ -261,26 +263,31 @@ Links to the company's own pages. This repository publishes no copy of their spe
 
 - [Website](https://www.argyle.com/)
 - [Documentation](https://docs.argyle.com/)
+- [Getting started](https://docs.argyle.com/verifications/quickstart)
+- [API reference](https://docs.argyle.com/llms.txt)
 - [Pricing](https://www.argyle.com/contact-sales)
+- [Support](https://support.argyle.com/hc/en-us)
 - [Changelog](https://changelog.argyle.com)
 - [Blog](https://www.argyle.com/blog)
+- [Trust centre](https://trust.argyle.com)
+- [Privacy policy](https://www.argyle.com/legal/consumers/privacy-notice)
 - [GitHub](https://github.com/argyle-systems)
 - [Status](https://status.argyle.com)
 
 ## API Evangelist rating
 
-**Kin Score 43.9** — developing · rubric 0.25.0 · scored 2026-10-23
+**Kin Score 41.3** — developing · rubric 0.30.0 · scored 2026-12-05
 
 | Facet | Score |
 |---|---|
-| Discoverability | 66.1 |
-| Contract quality | 62.3 |
+| Discoverability | 73.2 |
+| Contract quality | 62.4 |
 | Contract governance | 23.5 |
-| Operational transparency | 60.5 |
+| Operational transparency | 59.5 |
 | Developer ergonomics | 26.2 |
-| Access clarity | 15.8 |
+| Access clarity | 0.0 |
 
-**Agent readiness 32.4** — agent-ready
+**Agent readiness 29.6** — agent-ready
 
 | Agent-readiness dimension | Result |
 |---|---|
@@ -293,7 +300,7 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Error Semantics | — |
 | OpenAPI Examples | verified |
 | Rate Limit Signal | derived (partial credit) |
-| Event Surface Described | unknown |
+| Event Surface Described | documented (partial credit) |
 | Agent Skills | — |
 | Well Known Catalog | — |
 | Consent Identity | — |
@@ -305,6 +312,11 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Agentic Commerce | — |
 | Pagination Ratio | paginated |
 | Operation Distinctiveness | distinct |
+| MCP Tool Quality | na |
+| Onboarding Descriptor | — |
+| Dns Aid Index | na |
+| Markdown Negotiation | yes |
+| Unattended Agent Grants | na |
 
 **Regulatory alignment 22.5** — Employment & Payroll
 
